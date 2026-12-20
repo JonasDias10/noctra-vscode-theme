@@ -2,21 +2,39 @@
   "name": "noctra-theme",
   "displayName": "Noctra",
   "description": "A minimal OLED black theme with vivid syntax colors.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "jonasdias10",
-  "author": { "name": "Jonas Dias" },
+  "author": {
+    "name": "Jonas Dias"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/JonasDias10/noctra-vscode-theme.git"
   },
-  "bugs": { "url": "https://github.com/JonasDias10/noctra-vscode-theme/issues" },
+  "bugs": {
+    "url": "https://github.com/JonasDias10/noctra-vscode-theme/issues"
+  },
   "homepage": "https://github.com/JonasDias10/noctra-vscode-theme#readme",
-  "engines": { "vscode": "^1.105.0" },
-  "categories": ["Themes"],
-  "keywords": ["theme", "color-theme", "dark", "oled", "black", "minimal"],
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark",
+    "oled",
+    "black",
+    "minimal"
+  ],
   "icon": "assets/icon.png",
-  "galleryBanner": { "color": "#000000", "theme": "dark" },
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
   "contributes": {
     "themes": [
       {
