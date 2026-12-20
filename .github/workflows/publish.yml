@@ -1,21 +1,57 @@
-name: Publish
+name: Release
 
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
+concurrency: release
+
 jobs:
-  publish:
+  release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: yarn
       - run: yarn install --frozen-lockfile
+
+      - name: Bump version and changelog
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          notes=$(git log "$(git describe --tags --abbrev=0)..HEAD" --pretty='- %s')
+          tag=$(npm version "$BUMP" --no-git-tag-version)
+          {
+            printf '# Changelog\n\n## %s\n\n%s\n' "${tag#v}" "${notes:-- Maintenance release}"
+            tail -n +2 CHANGELOG.md
+          } > CHANGELOG.tmp
+          mv CHANGELOG.tmp CHANGELOG.md
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
       - run: yarn release --oidc
+      - run: yarn package --out noctra-theme.vsix
+
+      - name: Commit, tag and create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: release $TAG"
+          git tag "$TAG"
+          git push --atomic origin main "$TAG"
+          gh release create "$TAG" noctra-theme.vsix --title "$TAG" --generate-notes
