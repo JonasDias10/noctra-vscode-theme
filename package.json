@@ -1,0 +1,38 @@
+{
+  "name": "noctra-theme",
+  "displayName": "Noctra",
+  "description": "A minimal OLED black theme with vivid syntax colors.",
+  "version": "0.1.0",
+  "publisher": "JonasDias10",
+  "author": { "name": "Jonas Dias" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JonasDias10/noctra-vscode-theme.git"
+  },
+  "bugs": { "url": "https://github.com/JonasDias10/noctra-vscode-theme/issues" },
+  "homepage": "https://github.com/JonasDias10/noctra-vscode-theme#readme",
+  "engines": { "vscode": "^1.105.0" },
+  "categories": ["Themes"],
+  "keywords": ["theme", "color-theme", "dark", "oled", "black", "minimal"],
+  "icon": "assets/icon.png",
+  "galleryBanner": { "color": "#000000", "theme": "dark" },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Noctra",
+        "uiTheme": "vs-dark",
+        "path": "./themes/noctra-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "node scripts/validate.js",
+    "vscode:prepublish": "node scripts/validate.js",
+    "package": "vsce package",
+    "release": "vsce publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  }
+}

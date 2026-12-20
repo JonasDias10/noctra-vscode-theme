@@ -1,0 +1,7 @@
+.github/**
+.vscode/**
+scripts/**
+node_modules/**
+yarn.lock
+*.vsix
+.gitignore
