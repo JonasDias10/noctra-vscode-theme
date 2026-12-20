@@ -2,7 +2,7 @@
   "name": "noctra-theme",
   "displayName": "Noctra",
   "description": "A minimal OLED black theme with vivid syntax colors.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "jonasdias10",
   "author": {
     "name": "Jonas Dias"
