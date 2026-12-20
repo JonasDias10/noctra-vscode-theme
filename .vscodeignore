@@ -6,3 +6,4 @@ yarn.lock
 *.vsix
 .gitignore
 assets/screenshot.png
+CONTRIBUTING.md
